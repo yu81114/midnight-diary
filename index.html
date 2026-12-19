@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C2330">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="深夜備忘錄 · MIDNIGHT DIARY 匿名故事投稿箱">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="深夜備忘錄">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="深夜備忘錄">
+  <meta property="og:url" content="https://yu81114.github.io/midnight-diary/">
+  <meta property="og:title" content="深夜備忘錄｜匿名故事投稿箱">
+  <meta property="og:description" content="夜深了，如果有一件事一直放在心裡，可以在這裡輕輕寫下來。不需要登入，也不會留下你的身分。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="深夜備忘錄｜匿名故事投稿箱">
+  <meta name="twitter:description" content="夜深了，如果有一件事一直放在心裡，可以在這裡輕輕寫下來。不需要登入，也不會留下你的身分。">
+  <link rel="canonical" href="https://yu81114.github.io/midnight-diary/">
+  <title>深夜備忘錄｜匿名故事投稿箱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1C2330;
+      --glow-blue: #2C3A4E;
+      --glow-warm: #3A352C;
+      --card: #242E3F;
+      --card-2: #2C3A4E;
+      --line: rgba(227, 216, 194, 0.16);
+      --line-strong: rgba(227, 216, 194, 0.34);
+      --text: #ECE6DA;
+      --muted: #B8B2A4;
+      --moon: #E9D7A8;
+      --danger: #E3A38F;
+      --serif: 'Noto Serif TC', 'Noto Serif CJK TC', serif;
+      --sans: 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 18% -8%, rgba(44, 58, 78, 0.95) 0%, rgba(44, 58, 78, 0) 62%),
+        radial-gradient(ellipse 80% 50% at 100% 100%, rgba(58, 53, 44, 0.75) 0%, rgba(58, 53, 44, 0) 60%),
+        radial-gradient(circle at 82% 12%, rgba(233, 215, 168, 0.07) 0%, rgba(233, 215, 168, 0) 28%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 40px 18px 48px;
+      padding-top: max(40px, env(safe-area-inset-top));
+      padding-bottom: max(48px, env(safe-area-inset-bottom));
+    }
+    .brand { text-align: center; margin-bottom: 26px; }
+    .emblem { width: 92px; height: 92px; margin: 0 auto 14px; display: block; }
+    .brand h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      padding-left: 0.22em;
+      margin: 0;
+      color: var(--text);
+    }
+    .brand .en {
+      margin: 6px 0 0;
+      font-size: 12px;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: #A9B1BC;
+    }
+    .brand .sub {
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      color: var(--moon);
+    }
+    .brand .lead {
+      margin: 8px auto 0;
+      max-width: 380px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: linear-gradient(160deg, var(--card) 0%, #222B3B 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 20px 26px;
+      box-shadow: 0 18px 50px rgba(8, 12, 20, 0.38);
+    }
+    @media (min-width: 480px) { .card { padding: 34px 32px 30px; } }
+
+    .field { margin-bottom: 26px; }
+    .label {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .tag {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+    .tag.req { color: var(--moon); border-color: rgba(233, 215, 168, 0.4); }
+
+    input[type="text"], textarea {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(28, 35, 48, 0.72);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16px; /* 防止 iOS 自動放大 */
+      line-height: 1.8;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    textarea { min-height: 210px; resize: vertical; }
+    input[type="text"]::placeholder, textarea::placeholder { color: rgba(184, 178, 164, 0.62); }
+    input[type="text"]:focus, textarea:focus {
+      border-color: rgba(233, 215, 168, 0.7);
+      box-shadow: 0 0 0 3px rgba(233, 215, 168, 0.12);
+    }
+    .hint { margin: 7px 2px 0; font-size: 12.5px; color: var(--muted); }
+    .meta { display: flex; justify-content: space-between; gap: 10px; }
+    .count { margin: 7px 2px 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .count.warn { color: var(--moon); }
+    .count.bad { color: var(--danger); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .chip span {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(44, 58, 78, 0.45);
+      color: var(--text);
+      font-size: 14.5px;
+      letter-spacing: 0.04em;
+      transition: background .18s, border-color .18s, color .18s;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip input:checked + span {
+      background: rgba(233, 215, 168, 0.14);
+      border-color: var(--moon);
+      color: var(--moon);
+    }
+    .chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(233, 215, 168, 0.25); }
+
+    .consent {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 14px;
+      border-radius: 14px;
+      background: rgba(28, 35, 48, 0.55);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .consent input {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 auto;
+      width: 20px; height: 20px;
+      margin: 4px 0 0;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .consent input::after {
+      content: "";
+      width: 10px; height: 6px;
+      border-left: 2px solid var(--bg);
+      border-bottom: 2px solid var(--bg);
+      transform: rotate(-45deg) translate(1px, -1px) scale(0);
+      transition: transform .15s;
+    }
+    .consent input:checked { background: var(--moon); border-color: var(--moon); }
+    .consent input:checked::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+    .consent input:focus-visible { box-shadow: 0 0 0 3px rgba(233, 215, 168, 0.25); }
+    .consent span { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+    /* 蜜罐：對使用者隱藏 */
+    .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+
+    .error {
+      display: none;
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 163, 143, 0.45);
+      background: rgba(227, 163, 143, 0.08);
+      color: var(--danger);
+      font-size: 14px;
+    }
+    .error.show { display: block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--moon);
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .15s, opacity .2s, background .2s;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary { background: var(--moon); color: #1C2330; }
+    .btn-primary:disabled { opacity: 0.6; cursor: default; }
+    .btn-ghost { background: transparent; color: var(--moon); border-color: rgba(233, 215, 168, 0.5); }
+    .spinner {
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(28, 35, 48, 0.3);
+      border-top-color: #1C2330;
+      animation: spin .8s linear infinite;
+      display: none;
+    }
+    .btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .privacy { margin: 16px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+    .view { transition: opacity .45s ease, transform .45s ease; }
+    .view.leaving { opacity: 0; transform: translateY(8px); }
+    .hidden { display: none !important; }
+
+    .thanks { text-align: center; padding: 44px 24px 38px; }
+    .thanks .emblem { width: 110px; height: 110px; margin-bottom: 22px; }
+    .thanks h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 21px;
+      letter-spacing: 0.08em;
+      line-height: 1.7;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .thanks p { margin: 0 0 28px; font-size: 14px; color: var(--muted); }
+    .thanks .actions { display: flex; flex-direction: column; gap: 12px; }
+
+    footer { margin-top: 30px; text-align: center; font-size: 11.5px; letter-spacing: 0.3em; color: rgba(169, 177, 188, 0.7); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .view { transition: none; }
+      .spinner { animation-duration: 1.6s; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- ===== 投稿表單 ===== -->
+    <section id="formView" class="view">
+      <header class="brand">
+        <svg class="emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" stroke="#E3D8C2" stroke-opacity="0.28" stroke-width="1"/>
+          <path d="M14 78 A48 48 0 1 1 106 78" stroke="#E3D8C2" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="60" cy="50" r="24" fill="#E9D7A8" fill-opacity="0.07"/>
+          <g transform="translate(60 48) rotate(-20)">
+            <path d="M5,-17 A17.5,17.5 0 1 0 5,17 A13.6,13.6 0 1 1 5,-17Z" fill="#E9D7A8"/>
+          </g>
+          <path d="M88 33 Q88.8 36.7 92.5 37.5 Q88.8 38.3 88 42 Q87.2 38.3 83.5 37.5 Q87.2 36.7 88 33Z" fill="#E9D7A8"/>
+          <path d="M33 40 Q33.6 42.6 36.2 43.2 Q33.6 43.8 33 46.4 Q32.4 43.8 29.8 43.2 Q32.4 42.6 33 40Z" fill="#E9D7A8"/>
+          <path d="M80 66 Q80.5 68.2 82.7 68.7 Q80.5 69.2 80 71.4 Q79.5 69.2 77.3 68.7 Q79.5 68.2 80 66Z" fill="#E9D7A8"/>
+          <circle cx="42" cy="30" r="1.4" fill="#AEBBCA"/>
+        </svg>
+        <h1>深夜備忘錄</h1>
+        <p class="en">MIDNIGHT DIARY</p>
+        <p class="sub">匿名故事投稿箱</p>
+        <p class="lead">夜深了，如果有一件事一直放在心裡，可以在這裡輕輕寫下來。不需要登入，也不會留下你的身分。</p>
+      </header>
+
+      <form id="storyForm" class="card" novalidate autocomplete="off">
+        <!-- 1. 怎麼稱呼你 -->
+        <div class="field">
+          <label class="label" for="nickname">怎麼稱呼你 <span class="tag">選填</span></label>
+          <input type="text" id="nickname" name="nickname" maxlength="40" placeholder="可留空，預設顯示為「匿名」">
+          <p class="hint">公開時不會出現這個稱呼。</p>
+        </div>
+
+        <!-- 2. 故事類型 -->
+        <div class="field">
+          <div class="label" id="categoryLabel">故事類型 <span class="tag req">必填</span></div>
+          <div class="chips" role="radiogroup" aria-labelledby="categoryLabel">
+            <label class="chip"><input type="radio" name="category" value="深夜焦慮"><span>深夜焦慮</span></label>
+            <label class="chip"><input type="radio" name="category" value="關係與邊界"><span>關係與邊界</span></label>
+            <label class="chip"><input type="radio" name="category" value="過渡期低潮"><span>過渡期低潮</span></label>
+            <label class="chip"><input type="radio" name="category" value="自我對話"><span>自我對話</span></label>
+            <label class="chip"><input type="radio" name="category" value="生活小感悟"><span>生活小感悟</span></label>
+            <label class="chip"><input type="radio" name="category" value="其他"><span>其他</span></label>
+          </div>
+        </div>
+
+        <!-- 3. 想分享的故事 -->
+        <div class="field">
+          <label class="label" for="story">想分享的故事 <span class="tag req">必填</span></label>
+          <textarea id="story" name="story" maxlength="2600" placeholder="從哪裡開始說都可以，慢慢寫就好。"></textarea>
+          <div class="meta">
+            <p class="hint">20–2500 字</p>
+            <p class="count" id="count" aria-live="polite">0 / 2500</p>
+          </div>
+        </div>
+
+        <!-- 4. 同意匿名改編 -->
+        <div class="field">
+          <label class="consent">
+            <input type="checkbox" id="consent" name="consent">
+            <span>我同意「深夜備忘錄」將這則故事以匿名方式改編，並發佈於 Instagram 等社群平台。</span>
+          </label>
+        </div>
+
+        <!-- 蜜罐 -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="error" id="error" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="btnText">送出故事</span>
+        </button>
+        <p class="privacy">你寫下的內容只會由「深夜備忘錄」閱讀，改編發佈時一律匿名。</p>
+      </form>
+    </section>
+
+    <!-- ===== 感謝頁 ===== -->
+    <section id="thanksView" class="view hidden" aria-live="polite">
+      <div class="card thanks">
+        <svg class="emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" stroke="#E3D8C2" stroke-opacity="0.28" stroke-width="1"/>
+          <circle cx="60" cy="60" r="30" fill="#E9D7A8" fill-opacity="0.07"/>
+          <g transform="translate(60 60) rotate(-20)">
+            <path d="M6,-21 A21.5,21.5 0 1 0 6,21 A16.8,16.8 0 1 1 6,-21Z" fill="#E9D7A8"/>
+          </g>
+          <path d="M92 30 Q92.9 34.1 97 35 Q92.9 35.9 92 40 Q91.1 35.9 87 35 Q91.1 34.1 92 30Z" fill="#E9D7A8"/>
+          <path d="M30 36 Q30.6 38.9 33.5 39.5 Q30.6 40.1 30 43 Q29.4 40.1 26.5 39.5 Q29.4 38.9 30 36Z" fill="#E9D7A8"/>
+          <path d="M86 86 Q86.5 88.3 88.8 88.8 Q86.5 89.3 86 91.6 Q85.5 89.3 83.2 88.8 Q85.5 88.3 86 86Z" fill="#E9D7A8"/>
+        </svg>
+        <h2>你的故事已經安靜收進深夜信箱了 🌙</h2>
+        <p>謝謝你願意分享。好好休息，晚安。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/midnight_diary.tw/" target="_blank" rel="noopener noreferrer">回到 @midnight_diary.tw</a>
+          <button type="button" class="btn btn-ghost" id="againBtn">再寫一則故事</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>MIDNIGHT DIARY</footer>
+  </main>
+
+  <script>
+    (function () {
+      var STORY_MIN = 20, STORY_MAX = 2500;
+      var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHQl7uNrh8Q3bfZEMauyzCl9Da_AzvQv6cSlOJ7G7gGshr-etSaYSUHQuhSSmoc4NL/exec';
+      var NETWORK_RETRY = '連線好像不太穩，你的內容還在，請稍後再按一次送出。';
+      var form = document.getElementById('storyForm');
+      var formView = document.getElementById('formView');
+      var thanksView = document.getElementById('thanksView');
+      var story = document.getElementById('story');
+      var count = document.getElementById('count');
+      var errorBox = document.getElementById('error');
+      var submitBtn = document.getElementById('submitBtn');
+      var btnText = submitBtn.querySelector('.btnText');
+      var submitting = false;
+
+      function chars(s) { return Array.from(s).length; }
+
+      function updateCount() {
+        var n = chars(story.value.trim());
+        count.textContent = n + ' / ' + STORY_MAX;
+        count.classList.toggle('warn', n > 0 && n < STORY_MIN);
+        count.classList.toggle('bad', n > STORY_MAX);
+      }
+      story.addEventListener('input', updateCount);
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add('show');
+      }
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.classList.remove('show');
+      }
+
+      function setLoading(on) {
+        submitting = on;
+        submitBtn.disabled = on;
+        submitBtn.classList.toggle('loading', on);
+        btnText.textContent = on ? '正在收進深夜信箱…' : '送出故事';
+      }
+
+      function switchView(from, to) {
+        from.classList.add('leaving');
+        setTimeout(function () {
+          from.classList.add('hidden');
+          from.classList.remove('leaving');
+          to.classList.remove('hidden');
+          to.classList.add('leaving');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { to.classList.remove('leaving'); });
+          });
+        }, 380);
+      }
+
+      function parseJson(res) {
+        return res.text().then(function (text) {
+          try { return JSON.parse(text); }
+          catch (err) { return null; }
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (submitting) return;
+        clearError();
+
+        var checked = form.querySelector('input[name="category"]:checked');
+        var text = story.value.replace(/\r\n?/g, '\n').trim();
+        var payload = {
+          nickname: document.getElementById('nickname').value.trim(),
+          category: checked ? checked.value : '',
+          story: text,
+          consent: document.getElementById('consent').checked === true,
+          website: document.getElementById('website').value
+        };
+
+        if (!payload.category) return showError('請選擇一個故事類型。');
+        var n = chars(text);
+        if (n < STORY_MIN) return showError('故事至少需要 ' + STORY_MIN + ' 個字，再多寫一點點吧。');
+        if (n > STORY_MAX) return showError('故事最多 ' + STORY_MAX + ' 個字，請稍微精簡一下。');
+        if (!payload.consent) return showError('請先勾選同意匿名改編，才能送出故事。');
+
+        setLoading(true);
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        })
+          .then(function (res) {
+            return parseJson(res).then(function (data) {
+              return { res: res, data: data };
+            });
+          })
+          .then(function (result) {
+            setLoading(false);
+            var data = result.data || {};
+            if (result.res.ok && data.ok) {
+              switchView(formView, thanksView);
+            } else {
+              showError(data.error || NETWORK_RETRY);
+            }
+          })
+          .catch(function () {
+            setLoading(false);
+            showError(NETWORK_RETRY);
+          });
+      });
+
+      document.getElementById('againBtn').addEventListener('click', function () {
+        form.reset();
+        clearError();
+        updateCount();
+        switchView(thanksView, formView);
+      });
+
+      updateCount();
+    })();
+  </script>
+</body>
+</html>
